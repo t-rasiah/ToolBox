@@ -15,3 +15,8 @@ STATIC_URL = '/static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
+
+# Lokale Schulungsumgebung. Kein produktiver Betrieb mit DEBUG und Demo-Schlüssel.
+# F03/F05: SQLite reserviert bei Beginn einer Schreibtransaktion den Schreibzugriff.
+# Damit können zwei Reservationen nicht gleichzeitig die gleiche freie Lage lesen und schreiben.
+DATABASES['default']['OPTIONS'] = {'transaction_mode': 'IMMEDIATE', 'timeout': 20}
