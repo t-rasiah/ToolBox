@@ -1,6 +1,6 @@
 # C1/C2 – Referenz-Testprotokoll
 
-KI-entworfene Beispiele, kein eigenständig erstelltes Testfall-Design. Tatsächliche Resultate erst nach Ausführung eintragen. Alle IDs T01–T17 sind in `lending/tests.py` abgebildet. Testdaten: A = Mitglied mit Einführung, B = Mitglied ohne Einführung, V = Freiwillige; Start S = kommender Samstag + 7 Tage, 10:00 Uhr; E = S + 7 Kalendertage. Jeder Test nutzt eine frische Testdatenbank bzw. isolierten Testzustand.
+KI-entworfene Beispiele, kein eigenständig erstelltes Testfall-Design. Tatsächliche Resultate erst nach Ausführung eintragen. Alle IDs T01–T19 sind in `lending/tests.py` abgebildet. Testdaten: A = Mitglied mit Einführung, B = Mitglied ohne Einführung, V = Freiwillige; Start S = kommender Samstag + 7 Tage, 10:00 Uhr; E = S + 7 Kalendertage. Jeder Test nutzt eine frische Testdatenbank bzw. isolierten Testzustand.
 
 | Test | Anf-ID | R/S | Vorbedingung | Schritt / Eingabe | Erwartet | Tatsächlich | Status |
 |---|---|---|---|---|---|---|---|
@@ -21,6 +21,9 @@ KI-entworfene Beispiele, kein eigenständig erstelltes Testfall-Design. Tatsäch
 | T15 | F12 | 9/5 | A hat private Telefonnummer | B ruft Depot auf, prüft Katalog | 403, Nummer nicht im HTML | offen | nicht ausgeführt |
 | T16 | F07 | 12/4 | A reserviert Elektro, V gibt zu S aus | ohne Kaution, danach mit | zuerst Fehler, danach ausgegeben mit Kaution | offen | nicht ausgeführt |
 | T17 | F02 | 9/3 | A, freies Werkzeug | S–E+7 Tage buchen | Ablehnung | offen | nicht ausgeführt |
+
+| T18 | F04/F10 (PDCA) | 9/3, 12/3 | Ausgabe zu S | Rücknahme zu S minus 1 Minute | Ablehnung, Status ausgegeben | Django offen; isolierter Check siehe PDCA | nicht in Django ausgeführt |
+| T19 | F04/F10 | 9/3, 12/3 | Ausgabe zu S | Rücknahme am Sonntag nach E | gespeichert, tatsächliche Zeit erfasst | offen | nicht ausgeführt |
 
 Sicherheitstests: T06, T08, T10, T14, T15. Pflichtkandidaten des oberen rechten Quadranten: F03/F05/F06/F08/F09/F11/F17 je zwei Fälle. Zusätzliche manuelle Prüfungen: F01 Verfügbarkeit, F04 Öffnungszeiten, F10 ungültiger Zustand, F15 360px im Browser, F16 JavaScript-Grenzwert. Parallelität (F05/F03) separat mit echter SQLite-Datei und getrennten Verbindungen prüfen; die sequenziellen Tests T03/T04 reichen dafür nicht.
 
