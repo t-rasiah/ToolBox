@@ -1,6 +1,6 @@
-# ToolBox – KI-Referenzimplementierung
+# ToolBox – Werkzeugausleihe
 
-Lokales Django-5.2-LTS-Lernprojekt (Python 3.10+), SQLite, keine weiteren Dienste. Nicht für öffentliche Produktion. F13/F14 bewusst nicht umgesetzt. Die Dokumentation ist eine KI-Referenz, kein Nachweis einer selbst erstellten Analyse oder durchgeführter persönlicher Arbeit.
+Lokales Django-5.2-LTS-Lernprojekt (Python 3.10+), SQLite, keine weiteren Dienste. Nicht für öffentliche Produktion. F13/F14 bewusst nicht umgesetzt. Zur Herkunft und den eigenen Nachweisen siehe doku/Prompt-Protokoll.md.
 
 ## Start unter Windows PowerShell
 
@@ -24,7 +24,7 @@ Im Katalog einen kommenden Samstag und den darauffolgenden Samstag jeweils 09–
 
 ## Grenzen
 
-Django war in der Erstellungsumgebung nicht installierbar; Python-Syntax geprüft, Django-Laufzeit und Browser nicht bestätigt. SQLite IMMEDIATE serialisiert Schreibtransaktionen; Paralleltest auf echter Dateidatenbank bleibt offen. Sieben Kalendertage sind eine Annahme. Z11/Z13 nicht implementiert. Keine öffentliche Bereitstellung, kein Produktions-Secret, keine echten Personendaten.
+Im gemeldeten lokalen Testlauf vom 01.12.2026 bestanden 19/19 Django-Tests; ein erneuter Abschlusstest und die Browserprüfung stehen aus. SQLite IMMEDIATE serialisiert Schreibtransaktionen; Paralleltest auf echter Dateidatenbank bleibt offen. Sieben Kalendertage sind eine Annahme. Z11/Z13 nicht implementiert. Keine öffentliche Bereitstellung, kein Produktions-Secret, keine echten Personendaten.
 
 ## GitHub: Etappen A bis D
 
@@ -54,4 +54,4 @@ Zwischen den Etappen die eigenen zulässigen Ergänzungen mit `git add doku` und
 
 ### Nachweise
 
-`python tools/check_return_logic.py` führt den isolierten T18-Check ohne Django aus (nur Logik, mit Test-Doubles). Die echten Vorher-/Nachher-Ausgaben liegen unter `doku/pruefungen`. Die 19 Django-TestCases sind separat mit `python manage.py test -v 2` auszuführen. 
+`python tools/check_return_logic.py` führt den isolierten T18-Check ohne Django aus (nur Logik, mit Test-Doubles). Die echten Vorher-/Nachher-Ausgaben liegen unter `doku/pruefungen`. Die 19 Django-TestCases sind beim Abschluss erneut mit `python manage.py test -v 2` auszuführen. 

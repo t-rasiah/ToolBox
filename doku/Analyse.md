@@ -1,6 +1,6 @@
-# Teil A – Referenzanalyse (kein offizieller Analyse-Freeze)
+# Teil A – Anforderungsanalyse
 
-KI-Referenz zur Besprechung. Die eigenständig eingereichte Freeze-Fassung muss separat und unverändert erhalten bleiben. Quelle: Interview Z1–Z14 und Unterrichtsmodell. Zählung, Termine und Risikowerte sind Annahmen, keine Messwerte.
+Ausgearbeitetes Lernbeispiel; Herkunft siehe Prompt-Protokoll. Die eigenständig eingereichte Freeze-Fassung muss separat und unverändert erhalten bleiben. Quelle: Interview Z1–Z14 und Unterrichtsmodell. Zählung, Termine und Risikowerte sind Annahmen, keine Messwerte.
 
 ## A1 – BPMN
 ![BPMN Reservation](diagramme/reservation.svg)
