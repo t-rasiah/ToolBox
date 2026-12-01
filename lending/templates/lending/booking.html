@@ -1,0 +1,1 @@
+{% extends 'lending/base.html' %}{% block content %}<h2>{{ tool.name }} reservieren</h2><form method="post" data-period>{% csrf_token %}{{ form.as_p }}<p data-hint role="status"></p><button>Reservation speichern</button></form>{% endblock %}

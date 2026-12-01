@@ -1,0 +1,11 @@
+/* F15: Einfache mobile Darstellung, grosse Eingabeflächen. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #182b36; background: #f4f6f7; overflow-wrap: anywhere; }
+header, main { max-width: 900px; margin: auto; padding: 16px; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+article { padding: 16px; background: white; border: 1px solid #b9c6ca; border-radius: 8px; margin: 12px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr)); gap: 10px; }
+button, input, select { font: inherit; max-width: 100%; min-height: 44px; padding: 7px; }
+input:not([type=checkbox]), select { width: 100%; max-width: 340px; }
+label { display: block; } button { color: white; background: #174e63; border: 0; border-radius: 5px; cursor: pointer; }
+a { color: #14526d; } .notice, .errorlist { padding: 12px; background: #fff3d2; } :focus-visible { outline: 3px solid #ce7a00; }
