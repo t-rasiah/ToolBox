@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "manage.py", line 4, in <module>
+    from django.core.management import execute_from_command_line
+ModuleNotFoundError: No module named 'django'
+Exit: 1

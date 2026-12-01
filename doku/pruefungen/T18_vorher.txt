@@ -1,0 +1,2 @@
+T18 isoliert: FAIL – Rücknahme vor Ausgabe wurde nicht sicher abgelehnt.
+Exit: 1

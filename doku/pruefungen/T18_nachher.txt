@@ -1,0 +1,2 @@
+T18 isoliert: PASS – Rücknahme vor Ausgabe abgelehnt; Zustand unverändert.
+Exit: 0

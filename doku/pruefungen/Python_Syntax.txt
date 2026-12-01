@@ -1,0 +1,2 @@
+Befehl: python -m compileall -q manage.py lending toolbox tools
+Exit: 0
