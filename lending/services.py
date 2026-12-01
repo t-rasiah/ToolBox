@@ -113,9 +113,13 @@ def take_back(user, pk, condition):
     r = Reservation.objects.get(pk=pk)
     if r.status != Reservation.Status.ISSUED or condition not in Reservation.Condition.values:
         raise ValidationError('Ungültige Rücknahme.')
+    # PDCA/T18: Uhrzeit einmal erfassen; keine Rücknahme vor der Ausgabe erlauben.
+    now = timezone.now()
+    if r.issued_at is None or now < r.issued_at:
+        raise ValidationError('Rücknahmezeit liegt vor der Ausgabe.')
     r.status = Reservation.Status.RETURNED
     r.condition = condition
-    r.returned_at = timezone.now()
+    r.returned_at = now
     r.save(update_fields=['status','condition','returned_at'])
     if condition != Reservation.Condition.OK:
         Tool.objects.filter(pk=r.tool_id).update(blocked=True)
