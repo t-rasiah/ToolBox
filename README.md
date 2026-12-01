@@ -25,3 +25,33 @@ Im Katalog einen kommenden Samstag und den darauffolgenden Samstag jeweils 09–
 ## Grenzen
 
 Django war in der Erstellungsumgebung nicht installierbar; Python-Syntax geprüft, Django-Laufzeit und Browser nicht bestätigt. SQLite IMMEDIATE serialisiert Schreibtransaktionen; Paralleltest auf echter Dateidatenbank bleibt offen. Sieben Kalendertage sind eine Annahme. Z11/Z13 nicht implementiert. Keine öffentliche Bereitstellung, kein Produktions-Secret, keine echten Personendaten.
+
+## GitHub: Etappen A bis D
+
+Das ZIP enthält ein lokales Git-Repository (.git) mit bereits erstellten **KI-Referenz-Commits** und vier Etappen-Tags (`teil-a`, `teil-b`, `teil-c`, `teil-d`). Keine persönlichen Arbeitszeiten oder eigenen Commits werden vorgetäuscht. Die erste Basis ist das vorherige Starterprojekt. Die Referenz-Analyse ist nicht der offizielle Freeze.
+
+Bei einem **leeren** privaten GitHub-Repository `t-rasiah/ToolBox`:
+
+```powershell
+git remote add origin https://github.com/t-rasiah/ToolBox.git
+git branch -m main referenz-komplett
+git switch -c main teil-a
+git push -u origin main
+# Nach eigener Prüfung / eigenem Freeze: Änderungen separat committen.
+# Teil B:
+git merge --no-edit teil-b
+git push
+# Teil C:
+git merge --no-edit teil-c
+git push
+# Teil D:
+git merge --no-edit teil-d
+git push
+git push origin --tags
+```
+
+Zwischen den Etappen die eigenen zulässigen Ergänzungen mit `git add doku` und `git commit -m "Teil X: eigene Ergänzungen"` festhalten. Nur tatsächlich geänderte Dateien committen. Falls ein Merge-Konflikt auftritt, zuerst `git status` prüfen und den Konflikt bewusst lösen. Bei einem bereits befüllten GitHub-Repo nicht mit `--force` überschreiben.
+
+### Nachweise
+
+`python tools/check_return_logic.py` führt den isolierten T18-Check ohne Django aus (nur Logik, mit Test-Doubles). Die echten Vorher-/Nachher-Ausgaben liegen unter `doku/pruefungen`. Die 19 Django-TestCases sind separat mit `python manage.py test -v 2` auszuführen. 
