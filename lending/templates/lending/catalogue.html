@@ -1,0 +1,22 @@
+{% extends "lending/base.html" %}
+{% block title %}Werkzeugkatalog · ToolBox{% endblock %}
+{% block content %}
+<h1>Werkzeugkatalog</h1>
+<p>Angemeldet als <strong>{{ user.get_full_name|default:user.username }}</strong>.</p>
+<div class="cards">
+{% for tool in tools %}
+<article class="card">
+  <div class="card-head"><h2>{{ tool.name }}</h2><span class="badge {{ tool.condition }}">{{ tool.get_condition_display }}</span></div>
+  <p><strong>Kategorie:</strong> {{ tool.category }}<br><strong>Typ:</strong> {{ tool.get_tool_type_display }}</p>
+  <p>{{ tool.description }}</p>
+  <h3>Belegte Zeiträume</h3>
+  <ul>
+  {% for reservation in tool.reservations.all %}
+    {% if reservation.status == 'reserved' or reservation.status == 'issued' %}<li>{{ reservation.start_at|date:"d.m.Y H:i" }} – {{ reservation.end_at|date:"d.m.Y H:i" }}</li>{% endif %}
+  {% empty %}<li>Keine Reservationen</li>{% endfor %}
+  </ul>
+  {% if user.groups.all.0.name == 'Mitglied' and tool.condition == 'good' %}<a class="button" href="{% url 'reserve' tool.id %}">Reservieren</a>{% endif %}
+</article>
+{% endfor %}
+</div>
+{% endblock %}

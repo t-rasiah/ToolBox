@@ -1,0 +1,3 @@
+{% extends "lending/base.html" %}
+{% block title %}Werkzeugzustand · ToolBox{% endblock %}
+{% block content %}<section class="panel narrow"><h1>Zustand: {{ tool.name }}</h1><form method="post">{% csrf_token %}<div class="field"><label for="{{ form.condition.id_for_label }}">{{ form.condition.label }}</label>{{ form.condition }}</div><button>Speichern</button></form></section>{% endblock %}

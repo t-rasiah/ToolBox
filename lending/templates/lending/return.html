@@ -1,0 +1,4 @@
+{% extends "lending/base.html" %}
+{% block title %}Werkzeug zurücknehmen · ToolBox{% endblock %}
+{% block content %}<section class="panel narrow"><h1>{{ reservation.tool.name }} zurücknehmen</h1><p>Der gewählte Zustand steuert sofort die weitere Verfügbarkeit.</p>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}<button type="submit">Rücknahme speichern</button></form></section>{% endblock %}

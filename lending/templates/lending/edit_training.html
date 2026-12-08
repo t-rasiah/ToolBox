@@ -1,0 +1,3 @@
+{% extends "lending/base.html" %}
+{% block title %}Einführung bearbeiten · ToolBox{% endblock %}
+{% block content %}<section class="panel narrow"><h1>Einführung: {{ member.get_full_name|default:member.username }}</h1><form method="post">{% csrf_token %}<div class="field checkbox">{{ form.has_electric_training }}<label for="{{ form.has_electric_training.id_for_label }}">{{ form.has_electric_training.label }}</label></div><button>Speichern</button></form></section>{% endblock %}

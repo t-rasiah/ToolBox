@@ -1,0 +1,18 @@
+{% extends "lending/base.html" %}
+{% load static %}
+{% block title %}{{ tool.name }} reservieren · ToolBox{% endblock %}
+{% block content %}
+<section class="panel narrow">
+<h1>{{ tool.name }} reservieren</h1>
+<p id="depot-help">Abholung und Rückgabe: Samstag zwischen 09:00 und 12:00 Uhr. Maximal sieben Tage und höchstens drei gleichzeitige Reservationen.</p>
+{% if tool.tool_type == 'electric' %}<p class="notice">Elektrowerkzeug: Einführung erforderlich.</p>{% endif %}
+<form method="post" data-reservation-form>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}
+  <button type="submit">Verbindlich reservieren</button>
+  <a class="secondary" href="{% url 'catalogue' %}">Abbrechen</a>
+</form>
+</section>
+<script src="{% static 'lending/reservation.js' %}" defer></script>
+{% endblock %}

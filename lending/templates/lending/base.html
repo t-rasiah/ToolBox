@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ToolBox{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'lending/style.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt</a>
+<header class="site-header">
+  <a class="brand" href="{% url 'catalogue' %}">ToolBox</a>
+  {% if user.is_authenticated %}
+  <nav aria-label="Hauptnavigation">
+    <a href="{% url 'catalogue' %}">Werkzeuge</a>
+    {% if user.groups.all.0.name == 'Mitglied' %}<a href="{% url 'my_reservations' %}">Meine Reservationen</a>{% endif %}
+    {% if user.groups.all.0.name == 'Freiwillige' %}<a href="{% url 'volunteer_dashboard' %}">Depot</a>{% endif %}
+    <form action="{% url 'logout' %}" method="post" class="inline"><button class="link-button">Abmelden</button>{% csrf_token %}</form>
+  </nav>
+  {% endif %}
+</header>
+<main id="main" class="container">
+  {% for message in messages %}<div class="message {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Quartierverein Lindenhof · ToolBox</footer>
+</body>
+</html>
