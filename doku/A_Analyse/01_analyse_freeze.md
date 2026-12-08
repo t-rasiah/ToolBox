@@ -181,30 +181,3 @@ Für die Quadranten gilt: funktional hoch ab 15 Punkten; Sicherheitsrisiko hoch 
 | F12 | Z11 | AK12 | 12 / 4 | Q3 | Server | nein |
 | F13 | Z13 | ausserhalb Kernprozess | 4 / 2 | Q1 | Server | nein |
 | F14 | Z5, Z14 | AK2-AK11 | 12 / 1 | Q1 | Client-Core | ja |
-
-## Abschlusskontrolle Teil A
-
-| **Kriterium** | **Nachweis im Dokument** | **Status** |
-|----|----|----|
-| A1 | Drei Lanes; exklusive Gateways mit beschrifteten Ausgängen; eigener Schadenpfad; Aktivitäten AK1-AK12. | erfüllt |
-| A2 | 14 prüfbare Anforderungen mit Quellen und begründetem MVP-Entscheid; Z3 und Z9 enthalten. | erfüllt |
-| A3 | Alle Anforderungen mit ETW, Ausmass, Produktwert und konkreter Bedrohung «wer, was, wie». | erfüllt |
-| A4 | Vier benannte Quadranten, klare Schwellen und Folgen für Umsetzung und Testtiefe. | erfüllt |
-| A5 | Geschäftsregeln, Rollen, Datenschutz und Datenintegrität serverseitig zugeordnet und begründet. | erfüllt |
-
-## Ablage im Repository
-
-| **Zieldatei in diesem Markdown-Repository:** `doku/A_Analyse/01_analyse_freeze.md`. Die ursprüngliche PDF- und DOCX-Fassung wurden inhaltlich abgeglichen und in dieser Markdown-Datei zusammengeführt. |
-|----|
-
-```bash
-mkdir -p doku/diagramme
-cp 01_analyse_freeze.md doku/01_analyse_freeze.md
-git add doku/01_analyse_freeze.md doku/diagramme/
-git commit -m "A1-A5 Analyse-Freeze dokumentiert"
-git tag analyse-freeze
-git show --stat analyse-freeze
-```
-
-| **Wichtig:** Die eingefrorene Markdown-Datei nach dem Tag nicht ersetzen. Falls sich in Teil B oder C eine Annahme als falsch erweist, wird die Korrektur im PDCA-Protokoll mit Bezug auf Anforderungs-ID und Freeze-Annahme festgehalten. |
-|----|
